@@ -5,8 +5,8 @@ edition = "2024"
 rust-version = "1.100"
 authors = ["Joseph Quinn <quinn.josephr@proton.me>"]
 license = "Apache-2.0"
-repository = "https://github.com/quinnjr/armature-siem"
-homepage = "https://quinnjr.github.io/armature"
+repository = "https://github.com/armature-framework/armature-siem"
+homepage = "https://armature-framework.github.io/armature"
 description = "Enterprise SIEM integration for Armature - Splunk, Elastic, QRadar, Sentinel, and more"
 keywords = ["siem", "security", "logging", "splunk", "elastic"]
 categories = ["web-programming", "development-tools::debugging"]
@@ -45,7 +45,9 @@ cargo-husky = { version = "1.5", default-features = false, features = ["user-hoo
 tokio-test = "0.4"
 wiremock = "0.6"
 rcgen = { version = "0.14", default-features = false, features = ["pem", "aws_lc_rs"] }
-armature-testkit = { path = "../armature-testkit" }
+# Unpublished, so it comes from git. A path to a sibling checkout stops
+# Dependabot from reading this manifest. Cargo drops the entry on publish.
+armature-testkit = { git = "https://github.com/armature-framework/armature-testkit", branch = "develop" }
 
 [features]
 default = []
